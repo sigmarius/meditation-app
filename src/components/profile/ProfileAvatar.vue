@@ -4,7 +4,7 @@
   <div class="profile">
     <div class="profile__avatar">
       <img
-        src="/public/avatar.png"
+        src="/avatar.png"
         alt="User Avatar"
         class="avatar"
       />
