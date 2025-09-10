@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import ProfileAvatar from './ProfileAvatar.vue'
-  import ProfileConditionCards from './ProfileConditionCards.vue'
+  import ProfileAvatar from './ProfileAvatar.vue';
+  import ProfileConditionCards from './ProfileConditionCards.vue';
 </script>
 
 <template>

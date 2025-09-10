@@ -1,10 +1,10 @@
 <script setup lang="ts">
-  import ContentButton from '@/components/buttons/ContentButton.vue'
-  const props = defineProps<{
-    title: string
-    description: string
-    time: string
-  }>()
+  import ContentButton from '@/components/buttons/ContentButton.vue';
+  const { title, description, time } = defineProps<{
+    title: string;
+    description: string;
+    time: number;
+  }>();
 </script>
 
 <template>
@@ -15,7 +15,7 @@
     </div>
     <div class="card__action">
       <ContentButton icon="start">Начать</ContentButton>
-      <span>{{ time }}</span>
+      <span>{{ time }} мин</span>
     </div>
   </div>
 </template>
