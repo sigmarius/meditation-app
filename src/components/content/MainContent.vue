@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import Profile from '@/components/profile/Profile.vue'
-  import ContentCards from './ContentCards.vue'
+  import Profile from '@/components/profile/Profile.vue';
+  import ContentCards from './ContentCards.vue';
 </script>
 
 <template>

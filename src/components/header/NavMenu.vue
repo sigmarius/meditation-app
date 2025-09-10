@@ -1,8 +1,8 @@
 <script setup lang="ts">
-  import { ref } from 'vue'
-  import NavMenuItem from '@/components/header/NavMenuItem.vue'
+  import { ref } from 'vue';
+  import NavMenuItem from '@/components/header/NavMenuItem.vue';
 
-  const activeIndex = ref(0)
+  const activeIndex = ref(0);
 </script>
 
 <template>

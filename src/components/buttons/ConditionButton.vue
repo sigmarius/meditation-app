@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import { computed, defineAsyncComponent } from 'vue'
+  import { computed, defineAsyncComponent } from 'vue';
 
   const props = defineProps<{
-    icon: string
-    title: string
-    active?: boolean
-  }>()
+    icon: string;
+    title: string;
+    active?: boolean;
+  }>();
 
   const iconComponent = computed(() =>
     defineAsyncComponent(() => import(`@/assets/icons/condition/${props.icon}.svg`)),
-  )
+  );
 </script>
 
 <template>

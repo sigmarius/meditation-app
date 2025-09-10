@@ -1,8 +1,8 @@
 <script setup lang="ts">
-  import { ref } from 'vue'
-  import ConditionButton from '../buttons/ConditionButton.vue'
+  import { ref } from 'vue';
+  import ConditionButton from '../buttons/ConditionButton.vue';
 
-  const activeIndex = ref(0)
+  const activeIndex = ref(0);
 </script>
 
 <template>

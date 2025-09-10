@@ -1,8 +1,8 @@
 <script setup lang="ts">
-  import IconStart from '../icons/IconStart.vue'
+  import IconStart from '../icons/IconStart.vue';
   const { icon = 'start' } = defineProps<{
-    icon?: string
-  }>()
+    icon?: string;
+  }>();
 </script>
 
 <template>
