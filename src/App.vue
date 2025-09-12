@@ -1,13 +1,5 @@
-<script setup lang="ts">
-  import Header from '@/components/header/Header.vue';
-  import MainContent from '@/components/content/MainContent.vue';
-</script>
+<script setup lang="ts"></script>
 
 <template>
-  <Header />
-  <main>
-    <MainContent />
-  </main>
+  <RouterView />
 </template>
-
-<style scoped></style>

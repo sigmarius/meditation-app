@@ -1,10 +1,11 @@
 <script setup lang="ts">
   import { computed, defineAsyncComponent } from 'vue';
+  import type { RouteLocationRaw } from 'vue-router';
 
   const props = defineProps<{
     title: string;
     icon: string;
-    active?: boolean;
+    to?: RouteLocationRaw;
   }>();
 
   const iconComponent = computed(() =>
@@ -13,9 +14,22 @@
 </script>
 
 <template>
-  <div
+  <RouterLink
+    v-if="to"
+    :to="to"
     class="menu-item"
-    :class="{ active: props.active }"
+    exact-active-class="active"
+  >
+    <component
+      :is="iconComponent"
+      class="menu-item__icon"
+    />
+    {{ title }}
+  </RouterLink>
+
+  <div
+    v-else
+    class="menu-item"
   >
     <component
       :is="iconComponent"
@@ -33,6 +47,9 @@
     align-items: center;
 
     font-size: 22px;
+    text-decoration: none;
+
+    color: var(--color-primary);
     opacity: 50%;
     transition: all ease 0.3s;
     cursor: pointer;

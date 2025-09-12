@@ -1,8 +1,5 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
   import NavMenuItem from '@/components/header/NavMenuItem.vue';
-
-  const activeIndex = ref(0);
 </script>
 
 <template>
@@ -12,24 +9,20 @@
         <NavMenuItem
           title="Медитация"
           icon="start"
-          :active="activeIndex === 0"
-          @click="activeIndex = 0"
+          :to="{ name: 'Meditations' }"
         />
       </li>
       <li>
         <NavMenuItem
           title="Статистика"
           icon="statistics"
-          :active="activeIndex === 1"
-          @click="activeIndex = 1"
+          :to="{ name: 'Statistics' }"
         />
       </li>
       <li>
         <NavMenuItem
           title="Выход"
           icon="exit"
-          :active="activeIndex === 2"
-          @click="activeIndex = 2"
         />
       </li>
     </ul>
