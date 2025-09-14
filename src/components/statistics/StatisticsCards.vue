@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import StatisticsCardItem from './StatisticsCardItem.vue';
-
+  import StatisticsCardItem from './StatisticsCardItem.vue';
 </script>
 
 <template>

@@ -3,7 +3,7 @@ import { createPinia } from 'pinia';
 import { router } from '@/routes';
 
 import App from './App.vue';
-import './assets/main.css';
+import '@/assets/base.css';
 
 const pinia = createPinia();
 
