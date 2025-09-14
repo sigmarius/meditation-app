@@ -4,13 +4,15 @@
 
 <template>
   <header class="header">
-    <img
-      alt="Meditation App Logo"
-      class="logo"
-      src="../../assets/logo.svg"
-      width="76"
-      height="86"
-    />
+    <RouterLink :to="{ name: 'Dashboard' }">
+      <img
+        alt="Meditation App Logo"
+        class="logo"
+        src="../../assets/logo.svg"
+        width="76"
+        height="86"
+      />
+    </RouterLink>
 
     <div class="nav-menu">
       <NavMenu />

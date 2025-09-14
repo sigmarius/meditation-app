@@ -1,42 +1,25 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
-  import ConditionButton from '../buttons/ConditionButton.vue';
+  import ConditionButton from '@/components/buttons/ConditionButton.vue';
+  import { useStatisticsStore } from '@/stores/statistics.store';
+  import { FEELINGS } from '@/constants';
 
-  const activeIndex = ref(0);
+  const statisticsStore = useStatisticsStore();
+
+  function handleFeelingChange(feeling: string) {
+    statisticsStore.changeFeeling(feeling);
+  }
 </script>
 
 <template>
   <ul class="condition-list">
-    <li>
+    <li
+      v-for="(title, feeling) in FEELINGS"
+      :key="feeling"
+    >
       <ConditionButton
-        icon="quietly"
-        title="Спокойно"
-        :active="activeIndex === 0"
-        @click="activeIndex = 0"
-      />
-    </li>
-    <li>
-      <ConditionButton
-        icon="relaxed"
-        title="Расслабленно"
-        :active="activeIndex === 1"
-        @click="activeIndex = 1"
-      />
-    </li>
-    <li>
-      <ConditionButton
-        icon="focused"
-        title="Фокусировано"
-        :active="activeIndex === 2"
-        @click="activeIndex = 2"
-      />
-    </li>
-    <li>
-      <ConditionButton
-        icon="anxious"
-        title="Тревожно"
-        :active="activeIndex === 3"
-        @click="activeIndex = 3"
+        :feeling="feeling"
+        :title="title"
+        @change-feeling="handleFeelingChange"
       />
     </li>
   </ul>

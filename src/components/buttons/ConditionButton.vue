@@ -1,22 +1,33 @@
 <script setup lang="ts">
+  import { useStatisticsStore } from '@/stores/statistics.store';
+import { storeToRefs } from 'pinia';
   import { computed, defineAsyncComponent } from 'vue';
 
   const props = defineProps<{
-    icon: string;
+    feeling: string;
     title: string;
-    active?: boolean;
   }>();
 
   const iconComponent = computed(() =>
-    defineAsyncComponent(() => import(`@/assets/icons/condition/${props.icon}.svg`)),
+    defineAsyncComponent(() => import(`@/assets/icons/condition/${props.feeling}.svg`)),
   );
+
+  const statisticsStore = useStatisticsStore();
+
+  // Используем storeToRefs, чтобы сохранить реактивность
+  const { activeFeeling } = storeToRefs(statisticsStore);
+
+  const emit = defineEmits<{
+    (event: 'changeFeeling', feeling: string): void;
+  }>();
 </script>
 
 <template>
   <button
     type="button"
     class="icon"
-    :class="{ active: props.active }"
+    :class="{ active: feeling === activeFeeling }"
+    @click="() => emit('changeFeeling', feeling)"
   >
     <div class="icon-item">
       <component

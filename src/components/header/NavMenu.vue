@@ -1,5 +1,16 @@
 <script setup lang="ts">
   import NavMenuItem from '@/components/header/NavMenuItem.vue';
+  import { useAuthStore } from '@/stores/auth.store';
+  import { useRouter } from 'vue-router';
+
+  const router = useRouter();
+  const authStore = useAuthStore();
+
+  const logout = () => {
+    authStore.logout();
+
+    router.push({ name: 'Welcome' });
+  };
 </script>
 
 <template>
@@ -9,7 +20,7 @@
         <NavMenuItem
           title="Медитация"
           icon="start"
-          :to="{ name: 'Meditations' }"
+          :to="{ name: 'Dashboard' }"
         />
       </li>
       <li>
@@ -23,6 +34,7 @@
         <NavMenuItem
           title="Выход"
           icon="exit"
+          @click="logout"
         />
       </li>
     </ul>

@@ -1,4 +1,13 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { useProfileStore } from '@/stores/profile.store';
+  import { onMounted } from 'vue';
+
+  const profileStore = useProfileStore();
+
+  onMounted(() => {
+    profileStore.getProfile();
+  });
+</script>
 
 <template>
   <div class="profile">
@@ -11,7 +20,7 @@
     </div>
 
     <div class="profile__text">
-      <h2>Добро пожаловать, Наталья!</h2>
+      <h2>Добро пожаловать, {{ profileStore.profile?.username }}!</h2>
       <p>Как вы сегодня себя чувствуете?</p>
     </div>
   </div>
