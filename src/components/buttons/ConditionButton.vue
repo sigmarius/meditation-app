@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { useStatisticsStore } from '@/stores/statistics.store';
-import { storeToRefs } from 'pinia';
+  import { storeToRefs } from 'pinia';
   import { computed, defineAsyncComponent } from 'vue';
 
   const props = defineProps<{

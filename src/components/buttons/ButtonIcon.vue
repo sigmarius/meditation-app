@@ -1,30 +1,25 @@
 <script setup lang="ts">
-  import IconStart from '../icons/IconStart.vue';
-  const { icon = 'start' } = defineProps<{
-    icon?: string;
-  }>();
+  const { size = 32 } = defineProps<{ size?: number }>();
 </script>
 
 <template>
   <button
-    class="button"
     type="button"
+    class="button-icon"
+    :style="{ width: `${size}px`, height: `${size}px` }"
   >
-    <span>
-      <slot></slot>
-    </span>
-    <IconStart v-if="icon === 'start'" />
+    <slot></slot>
   </button>
 </template>
 
 <style scoped>
-  .button {
+  .button-icon {
+    padding: 0;
+
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
-
-    padding: 10px 20px;
 
     font-family: var(--font);
     font-weight: 500;
@@ -38,8 +33,8 @@
     cursor: pointer;
   }
 
-  .button:hover,
-  .button:focus {
+  .button-icon:hover,
+  .button-icon:focus {
     background-color: var(--color-button-active);
   }
 </style>

@@ -13,6 +13,7 @@ export const API_ROUTES = {
     getAll: `meditations`,
   },
   statistics: {
+    getAll: `stats`,
     saveFeeling: `stats`,
     saveDuration: `stats`,
   },

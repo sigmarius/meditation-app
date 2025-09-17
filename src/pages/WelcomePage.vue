@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import TextButton from '@/components/buttons/TextButton.vue';
+  import TextButton from '@/components/buttons/ButtonText.vue';
   import AuthLayout from '@/layouts/AuthLayout.vue';
 
   import { useRouter } from 'vue-router';

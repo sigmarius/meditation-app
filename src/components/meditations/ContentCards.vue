@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { useMeditationsStore } from '@/stores/meditations.store';
-  import ContentCardItem from './ContentCardItem.vue';
+  import ContentCardItem from '@/components/meditations/ContentCardItem.vue';
   import { onMounted } from 'vue';
 
   const store = useMeditationsStore();
@@ -16,11 +16,7 @@
       v-for="meditation in store.meditations"
       :key="meditation.id"
     >
-      <ContentCardItem
-        :title="meditation.title"
-        :description="meditation.description"
-        :time="meditation.duration_min"
-      />
+      <ContentCardItem v-bind="meditation" />
     </li>
   </ul>
 </template>
