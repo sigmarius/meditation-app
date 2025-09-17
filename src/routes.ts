@@ -22,6 +22,11 @@ export const router = createRouter({
     {
       path: '/dashboard',
       name: 'Dashboard',
+      component: () => import('@/pages/DashboardPage.vue'),
+    },
+    {
+      path: '/meditation/:id',
+      name: 'Meditation',
       component: () => import('@/pages/MeditationPage.vue'),
     },
     {

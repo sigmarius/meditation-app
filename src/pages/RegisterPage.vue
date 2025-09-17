@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import AuthLayout from '@/layouts/AuthLayout.vue';
-  import TextButton from '@/components/buttons/TextButton.vue';
+  import TextButton from '@/components/buttons/ButtonText.vue';
   import InputString from '@/components/inputs/InputString.vue';
   import { ref } from 'vue';
   import { useRouter } from 'vue-router';

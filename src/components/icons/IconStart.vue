@@ -1,9 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { size = 13 } = defineProps<{ size?: number }>();
+</script>
 
 <template>
   <svg
-    width="13"
-    height="13"
+    :width="size"
+    :height="size"
     viewBox="0 0 13 13"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

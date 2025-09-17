@@ -13,5 +13,9 @@ export const useMeditationsStore = defineStore(STORE_MEDITATIONS, () => {
     meditations.value = response.data.data.meditations;
   }
 
-  return { meditations, fetchMeditations };
+  function getMeditationById(id: number): Meditation | undefined {
+    return meditations.value.find((meditation) => meditation.id === id);
+  }
+
+  return { meditations, fetchMeditations, getMeditationById };
 });

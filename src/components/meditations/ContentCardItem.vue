@@ -1,10 +1,21 @@
 <script setup lang="ts">
-  import ContentButton from '@/components/buttons/ContentButton.vue';
-  const { title, description, time } = defineProps<{
-    title: string;
-    description: string;
-    time: number;
-  }>();
+  import ContentButton from '@/components/buttons/ButtonSmall.vue';
+  import type { Meditation } from '@/interfaces/meditation.interface';
+  import { useRouter } from 'vue-router';
+  import IconStart from '../icons/IconStart.vue';
+
+  const props = defineProps<Meditation>();
+
+  const router = useRouter();
+
+  const handleStartClick = () => {
+    router.push({
+      name: 'Meditation',
+      params: {
+        id: props.id,
+      },
+    });
+  };
 </script>
 
 <template>
@@ -14,8 +25,11 @@
       <p>{{ description }}</p>
     </div>
     <div class="card__action">
-      <ContentButton icon="start">Начать</ContentButton>
-      <span>{{ time }} мин</span>
+      <ContentButton @click="handleStartClick">
+        Начать
+        <IconStart />
+      </ContentButton>
+      <span>{{ duration_min }} мин</span>
     </div>
   </div>
 </template>
